@@ -120,19 +120,6 @@ Perubahan sejak v20:
 - **Perbaikan keyboard di kolom Cari Pustaka.** Saat keyboard muncul, tombol Proyek Baru, tab bawah, dan kartu Lanjutkan disembunyikan sementara supaya tidak menimpa daftar novel.
 - Teks penyimpanan di layar Berkas & Cadangan sekarang menampilkan jatah dari browser dengan keterangan yang jelas.
 
-## Untuk developer
-
-Tanpa build dan tanpa dependensi. Semua kode ada di satu file `index.html`.
-
-```
-index.html          # aplikasi (HTML, CSS, JavaScript)
-sw.js               # service worker untuk mode offline
-manifest.json       # manifest PWA
-icon.svg, icon-*.png
-fonts/              # Merriweather, Tinos, Lato (+ lisensinya)
-```
-
-Untuk menjalankan sendiri, taruh semua file di hosting statis dengan HTTPS (misalnya GitHub Pages). Kalau mengubah file aplikasi, naikkan nomor versi `V` di `sw.js` supaya perangkat yang sudah terpasang mengambil versi baru.
 
 ## Masukan
 

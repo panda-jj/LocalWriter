@@ -140,4 +140,8 @@ Punya ide atau menemukan masalah? Buka [Issues](https://github.com/panda-jj/Loca
 
 ## Lisensi
 
-Kode LocalWriter memakai lisensi [MIT](LICENSE). Font di folder `fonts/` memakai lisensinya masing-masing: Merriweather, Lato, dan Tinos berlisensi SIL Open Font License. Teks lisensinya ada di folder yang sama.
+Copyright (c) 2026 panda-jj. All Rights Reserved.
+
+Seluruh kode sumber, desain, dan aset aplikasi LocalWriter dilindungi oleh hak cipta (*All Rights Reserved*). Dilarang menyalin, memodifikasi, mendistribusikan ulang, atau menghosting ulang kode aplikasi ini tanpa izin tertulis dari pemegang hak cipta. Aplikasi web yang dihosting tetap bebas digunakan oleh publik untuk keperluan menulis.
+
+Font di folder `fonts/` menggunakan lisensinya masing-masing: **Merriweather**, **Lato**, dan **Tinos** berlisensi **SIL Open Font License (OFL) 1.1**. Teks lengkap lisensi masing-masing font tersedia di dalam folder tersebut.

@@ -195,11 +195,34 @@ button:disabled{opacity:.45;cursor:not-allowed}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 }
 @media(min-width:1024px) and (hover:hover){.btn:hover{filter:brightness(1.06)}.ib:hover,.tb button:hover,#nav button:hover,.crow:hover,.seg button:hover{background:var(--sel)}.card:hover{box-shadow:0 2px 4px rgba(10,60,80,.08),0 12px 28px rgba(10,60,80,.14)}}
+/* Header editor ringkas: judul novel & nama bab masing-masing satu baris */
+#ed .hd{padding:calc(env(safe-area-inset-top) + 6px) 10px 6px}
+#h1,#h2{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#h1{font-size:14px}#h2{font-size:12px}
+#ed .ib{width:38px;height:38px}#ed .ib.pill{width:auto;height:30px;padding:0 12px;font-size:12px}
+#ct{font-size:21px;padding-top:12px}
+@media(min-width:1024px){#ct{font-size:26px;padding-top:24px}}
+@media(min-width:1024px){#app:has(#nn.on.lain) #chap{display:none}#app:has(#nn.on.lain) #nn{left:0}}
+/* ===== Pustaka: grid sampul 2:3 + FAB ===== */
+#lib .hd{display:flex;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 10px 10px 18px;border-bottom:1px solid var(--ln)}
+#lib .brand{display:flex;margin:0;font-size:20px;color:var(--tx)}#lib .brand .i{color:var(--ac)}
+#lib .pad{padding:14px 16px 96px}#q[hidden]{display:none}#q{margin-bottom:12px}
+#cont .card{margin:0;padding:12px 14px;border:1px solid var(--ln);border-left:4px solid var(--ac)}#cont .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#plist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#plist>p{grid-column:1/-1}
+#plist .bk{margin:0;padding:10px;border:1px solid var(--ln);min-width:0;cursor:pointer}
+.cv{aspect-ratio:2/3;width:100%;border-radius:10px;overflow:hidden;display:grid;place-items:center;color:#ffffffb3;font:700 48px LWMerri,serif}
+.cv img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+.bi{display:flex;align-items:center;margin-top:8px}.bi b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.bi .mu{font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bi .ib{width:28px;height:36px;margin-right:-6px}
+#plist.lst{grid-template-columns:1fr;gap:10px}#plist.lst .bk{display:flex;align-items:center;gap:12px}#plist.lst .cv{width:52px;flex:none;font-size:22px;border-radius:8px}#plist.lst .bi{flex:1;min-width:0;margin:0}
+#lib #np{position:absolute;right:18px;bottom:18px;width:58px;height:58px;margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:var(--ac);color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.35);z-index:3;cursor:pointer}#np .i{width:28px;height:28px}
+body.sq #lib #np{display:none}
+@media(min-width:1024px){#lib .brand{display:none}#lib .hd{justify-content:flex-end;border:0}#plist{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}#plist.lst{grid-template-columns:1fr}#lib #np{right:32px;bottom:32px}}
 </style></head><body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6M3.5 13A9 9 0 1 0 6 6.7L3 10"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6M20.5 13A9 9 0 1 1 18 6.7L21 10"/></symbol><symbol id="i-al" viewBox="0 0 24 24"><path d="M17 10H3M21 6H3M21 14H3M17 18H3"/></symbol><symbol id="i-ac" viewBox="0 0 24 24"><path d="M18 10H6M21 6H3M21 14H3M18 18H6"/></symbol><symbol id="i-ar" viewBox="0 0 24 24"><path d="M21 10H7M21 6H3M21 14H3M21 18H7"/></symbol><symbol id="i-aj" viewBox="0 0 24 24"><path d="M21 10H3M21 6H3M21 14H3M21 18H3"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></symbol><symbol id="i-focus" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M3 7v6h6M3.5 13A9 9 0 1 0 6 6.7L3 10"/></symbol><symbol id="i-redo" viewBox="0 0 24 24"><path d="M21 7v6h-6M20.5 13A9 9 0 1 1 18 6.7L21 10"/></symbol><symbol id="i-al" viewBox="0 0 24 24"><path d="M17 10H3M21 6H3M21 14H3M17 18H3"/></symbol><symbol id="i-ac" viewBox="0 0 24 24"><path d="M18 10H6M21 6H3M21 14H3M18 18H6"/></symbol><symbol id="i-ar" viewBox="0 0 24 24"><path d="M21 10H7M21 6H3M21 14H3M21 18H7"/></symbol><symbol id="i-aj" viewBox="0 0 24 24"><path d="M21 10H3M21 6H3M21 14H3M21 18H3"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></symbol><symbol id="i-feather" viewBox="0 0 24 24"><path d="M20.2 12.2a6 6 0 0 0-8.5-8.5L5 10.5V19h8.5zM16 8 2 22M17.5 15H9"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></symbol></svg>
 <div id="app">
-<section class="scr" id="lib"><div class="hd"><div class="grow"><div class="brand"><svg class="i"><use href="#i-feather"/></svg> LocalWriter</div><h1>Halo, Penulis</h1><div class="mu">Cerita hebat selalu dimulai dari satu kata.</div></div><button class="ib" id="gs" aria-label="Pengaturan teks"><svg class="i"><use href="#i-sliders"/></svg></button></div>
-<div class="pad"><div class="card" id="rm" style="display:none"></div><input id="q" class="in" placeholder="Cari novel..." oninput="renderLib()"><div id="cont"></div><div class="mu cap">Novel Saya</div><div id="plist"></div><button class="btn pri" id="np">+ Proyek Baru</button></div></section>
+<section class="scr" id="lib"><div class="hd"><div class="brand grow"><svg class="i"><use href="#i-feather"/></svg> LocalWriter</div><button class="ib" id="sb" aria-label="Cari novel"><svg class="i"><use href="#i-search"/></svg></button><button class="ib" id="vb" aria-label="Ganti tampilan"><svg class="i"><use href="#i-grid"/></svg></button></div>
+<div class="pad"><div class="card" id="rm" style="display:none"></div><input id="q" class="in" placeholder="Cari novel..." oninput="renderLib()" hidden><div id="cont"></div><div class="mu cap row"><span class="grow">Novel Saya</span><span id="pc"></span></div><div id="plist"></div></div><button id="np" aria-label="Proyek baru"><svg class="i"><use href="#i-plus"/></svg></button><input type="file" id="cvf" accept="image/*" hidden></section>
 
 <section class="scr" id="files"><div class="hd"><div class="grow"><h1>Berkas Saya</h1><div class="mu">Semua novel di perangkat ini</div></div></div>
 <div class="pad"><div id="flist"></div></div></section>
@@ -208,7 +231,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 <button class="btn act" id="ea"><span class="ico"><svg class="i"><use href="#i-upload"/></svg></span><span><b>Ekspor Semua Proyek</b><div class="mu">Simpan semua novel sebagai file ZIP</div></span></button>
 <button class="btn act" id="ia"><span class="ico"><svg class="i"><use href="#i-download"/></svg></span><span><b>Impor ZIP Cadangan</b><div class="mu">Pulihkan proyek dari ZIP (satu folder = satu proyek)</div></span></button>
 <input type="file" id="imp" accept=".zip,application/zip" hidden><button class="btn act" id="up"><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span><span><b>Perbarui Aplikasi</b><div class="mu">Ambil versi terbaru, data novel tidak dihapus</div></span></button>
-<div class="info"><svg class="i"><use href="#i-shield"/></svg><div><p id="use"></p><p id="pst"></p></div></div><p class="mu ver">LocalWriter v22.3</p></div></section>
+<div class="info"><svg class="i"><use href="#i-shield"/></svg><div><p id="use"></p><p id="pst"></p></div></div><p class="mu ver">LocalWriter v22.9</p></div></section>
 
 <section class="scr" id="chap"><div class="hd"><button class="ib" id="cb" aria-label="Kembali"><svg class="i"><use href="#i-back"/></svg></button><h1 class="grow" style="font-size:20px">Daftar Bab</h1><button class="ib" id="cs" aria-label="Cari bab"><svg class="i"><use href="#i-search"/></svg></button><button class="ib" id="ca" aria-label="Bab baru"><svg class="i"><use href="#i-plus"/></svg></button></div>
 <div class="pad"><input id="cq" class="in" placeholder="Cari bab..." oninput="renderCh()"><div class="card row"><div class="grow"><b id="ptit"></b><div class="mu" id="pn"></div></div></div><div id="clist"></div><button class="btn" id="ro">Urutkan Bab</button><button class="btn" id="cf">Cari di Semua Bab</button><button class="btn" id="cnn">Novel Notes</button><button class="btn" id="trb" hidden>Tempat Sampah</button></div></section>
@@ -278,13 +301,13 @@ versionsOf:cid=>tx('versions','readonly',s=>s.index('cid').getAll(cid)),
 addVersion:v=>tx('versions','readwrite',s=>{s.put(v);prune(s,v.cid)}),
 pruneVersions:cid=>tx('versions','readwrite',s=>{prune(s,cid)}),
 dropVersions:ids=>tx('versions','readwrite',s=>{ids.forEach(i=>s.delete(i))}),
-delProject:(pid,ids)=>tx(ALL,'readwrite',(a,b,c,v)=>{a.delete(pid);ids.forEach(i=>{b.delete(i);c.delete(i);dv(v,i)});c.delete('n_'+pid);c.delete('nn_'+pid)}),
+delProject:(pid,ids)=>tx(ALL,'readwrite',(a,b,c,v)=>{a.delete(pid);ids.forEach(i=>{b.delete(i);c.delete(i);dv(v,i)});c.delete('n_'+pid);c.delete('nn_'+pid);c.delete('cv_'+pid)}),
 addChapter:(c,P)=>tx(['chapters','texts','projects'],'readwrite',(a,b,p)=>{a.put(c);b.put({id:c.id,text:''});p.put(P)}),
 saveChP:(c,P)=>tx(['chapters','projects'],'readwrite',(a,p)=>{a.put({...c});p.put({...P})}),
 saveChapter:(c,p,x,pv,snapFn)=>tx(['chapters','texts','projects','versions'],'readwrite',(a,b,d,v)=>{a.put(c);d.put(p);const snap=o=>{const r=snapFn(o);if(r){v.put(r.v);a.put(r.c);prune(v,c.id)}};if(pv!==undefined){b.put({id:c.id,text:x});snap({text:pv})}else b.get(c.id).onsuccess=e=>{snap(e.target.result);b.put({id:c.id,text:x})}}),
 purge:ids=>tx(['chapters','texts','versions'],'readwrite',(a,b,v)=>{ids.forEach(i=>{a.delete(i);b.delete(i);dv(v,i)})}),
 replaceAll:(rh,P)=>tx(['texts','chapters','versions','projects'],'readwrite',(t,a,v,pr)=>{rh.forEach(h=>{v.put(h.v);prune(v,h.c.id);t.put({id:h.c.id,text:h.text});a.put(h.c)});pr.put(P)}),
-importJobs:jobs=>tx(ALL,'readwrite',(a,b,c,v)=>{for(const j of jobs){j.old.forEach(i=>{b.delete(i);c.delete(i);dv(v,i)});a.put(j.p);if(j.nn)c.put({id:'n_'+j.p.id,text:j.nn.text});if(j.nvo)c.put(j.nvo);j.cs.forEach((ch,i)=>{b.put(ch);c.put({id:ch.id,text:j.l[i].text})})}})}})();
+importJobs:jobs=>tx(ALL,'readwrite',(a,b,c,v)=>{for(const j of jobs){j.old.forEach(i=>{b.delete(i);c.delete(i);dv(v,i)});a.put(j.p);if(j.nn)c.put({id:'n_'+j.p.id,text:j.nn.text});if(j.nvo)c.put(j.nvo);if(j.cv)c.put({id:'cv_'+j.p.id,text:j.cv});j.cs.forEach((ch,i)=>{b.put(ch);c.put({id:ch.id,text:j.l[i].text})})}})}})();
 const put=(e,o)=>Store.put(e,o);
 const chapsOf=(id,all)=>Store.chaptersOf(id).then(a=>(all?a:a.filter(c=>!c.del)).sort((x,y)=>x.o-y.o));
 
@@ -326,7 +349,7 @@ for(let i=0;i<n;i++){if(p+46>L||v.getUint32(p,true)!=0x02014b50)throw zerr('Stru
 const fl=v.getUint16(p+8,true),m=v.getUint16(p+10,true),cr=v.getUint32(p+16,true),cs=v.getUint32(p+20,true),us=v.getUint32(p+24,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),kl=v.getUint16(p+32,true),o=v.getUint32(p+42,true);
 if(p+46+nl>L)throw zerr('Struktur ZIP rusak');
 const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+kl;
-if(name.endsWith('/')||!/\.txt$|_NovelNotes\.json$|_Info\.json$/i.test(name))continue;
+if(name.endsWith('/')||!/\.txt$|_NovelNotes\.json$|_Info\.json$|_Sampul\.json$/i.test(name))continue;
 if(fl&1)throw zerr('ZIP terenkripsi tidak didukung');if(cs==0xFFFFFFFF||us==0xFFFFFFFF||o==0xFFFFFFFF)throw zerr('ZIP64 tidak didukung');
 if(us>ZL.entry)throw zerr('Berkas "'+name+'" terlalu besar (maks 5 MB per berkas)');tot+=us;if(tot>ZL.total)throw zerr('Total isi ZIP terlalu besar (maks 80 MB)');
 if(o+30>L||v.getUint32(o,true)!=0x04034b50)throw zerr('Struktur ZIP rusak');
@@ -344,17 +367,26 @@ function toast(m){const t=E('div','toast',m);document.body.append(t);setTimeout(
 function ask(t,v){return new Promise(r=>{const o=E('div','ov'),s=E('div','sh'),i=E('input','in'),w=E('div','row'),c=E('button','btn','Batal'),k=E('button','btn pri','OK'),end=x=>{o.remove();r(x)};i.value=v||'';i.style.marginTop='12px';c.onclick=()=>end(null);k.onclick=()=>end(i.value);i.onkeydown=e=>{if(e.key=='Enter')end(i.value)};w.append(c,k);s.append(E('b','',t),i,w);o.append(s);document.body.append(o);i.focus();i.select()})}
 function yes(m,l){return new Promise(r=>{const o=E('div','ov'),s=E('div','sh'),w=E('div','row'),c=E('button','btn','Batal'),k=E('button','btn'+(l?' pri':' dn'),l||'Hapus'),end=x=>{o.remove();r(x)};c.onclick=()=>end(false);k.onclick=()=>end(true);w.append(c,k);const pp=E('p','',m);pp.style.whiteSpace='pre-line';s.append(pp,w);o.append(s);document.body.append(o)})}
 const DESK=matchMedia('(min-width:1024px)');DESK.onchange=()=>{if(DESK.matches&&P&&chs)renderCh()};
-function show(id){if(id!='ed'){wkClose(false);if($('#wbar').classList.contains('on'))wClose()}if(id!='lib')arm();$$('.scr').forEach(e=>e.classList.toggle('on',e.id==id));$('#nav').style.display=id=='lib'||id=='files'||id=='backup'?'flex':'none';$$('#nav button').forEach(b=>b.classList.toggle('a',b.dataset.s==id));if(id=='lib')renderLib();if(id=='files'||id=='backup')renderFiles();if(id=='ed')wkSync();if(id=='chap')trSync();if(DESK.matches&&P&&(id=='ed'||id=='nn'))renderCh()}
+function show(id){{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!a.closest('#'+id))a.blur()}if(id!='ed'){wkClose(false);if($('#wbar').classList.contains('on'))wClose()}if(id!='lib')arm();$$('.scr').forEach(e=>e.classList.toggle('on',e.id==id));$('#nav').style.display=id=='lib'||id=='files'||id=='backup'?'flex':'none';$$('#nav button').forEach(b=>b.classList.toggle('a',b.dataset.s==id));if(id=='lib')renderLib();if(id=='files'||id=='backup')renderFiles();if(id=='ed')wkSync();if(id=='chap')trSync();if(DESK.matches&&P&&(id=='ed'||id=='nn'))renderCh()}
 const ago=t=>{const m=(Date.now()-t)/6e4;return m<1?'baru saja':m<60?Math.floor(m)+' menit lalu':m<1440?Math.floor(m/60)+' jam lalu':Math.floor(m/1440)+' hari lalu'};
 const grad=t=>{const h=185+Math.abs([...t].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))%75;return`linear-gradient(135deg,hsl(${h} 52% 38%),hsl(${h+25} 55% 20%))`};
 
 /* ===== Pustaka ===== */
-async function renderLib(){remind();const q=$('#q').value.toLowerCase(),l=(await Store.all('projects')).sort((a,b)=>b.u-a.u).filter(p=>p.t.toLowerCase().includes(q)),box=$('#plist');box.replaceChildren();
-if(!l.length)box.append(E('p','mu','Belum ada proyek. Ketuk "Proyek Baru" untuk mulai menulis.'));
-for(const p of l){const r=E('div','card row'),th=E('div','th',p.t[0].toUpperCase()),b=E('div','grow');th.style.background=grad(p.t);b.append(E('b','',p.t),E('div','mu',p.n+' bab'),E('div','mu','Diubah '+ago(p.u)));
-const m=Ib('more','Menu');m.onclick=e=>{e.stopPropagation();pmenu(p)};r.append(th,b,m);r.onclick=()=>openP(p);box.append(r)}
-const ct=$('#cont');ct.replaceChildren();const p0=l[0];if(!q&&p0&&p0.last){const lc=await Store.get('chapters',p0.last);if(lc&&!lc.del&&!$('#q').value){const cd=E('div','card row'),bd=E('div','grow');bd.append(E('div','mu cap','Lanjutkan menulis'),E('b','',p0.t+' • '+lc.t),E('div','mu',(lc.w||0)+' kata • Diubah '+ago(p0.u)));cd.append(bd);cd.onclick=()=>openP(p0,1);ct.append(cd)}}}
-function pmenu(p){sheet(p.t,[['Ubah nama',async()=>{const n=await ask('Nama proyek',p.t);if(n&&n.trim()){p.t=n.trim();await put('projects',p);renderLib()}}],['Novel Notes',()=>openNN(p,'lib')],['Ekspor...',()=>exportMenu(p)],['Hapus proyek',()=>delP(p),1]])}
+let rSeq=0,lst=false,cvP=null;
+const cover=(p,src)=>{const c=E('div','cv');if(src){const i=E('img');i.src=src;i.alt='';c.append(i)}else{const t=p.t.trim(),h=185+Math.abs([...t].reduce((a,ch)=>(a*31+ch.codePointAt(0))|0,7))%75;c.textContent=([...t][0]||'?').toUpperCase();c.style.background=`linear-gradient(145deg,hsl(${h} 45% 27%),hsl(${h+25} 50% 12%))`}return c};
+async function renderLib(){remind();const seq=++rSeq,q=$('#q').value.toLowerCase(),all=(await Store.all('projects')).sort((a,b)=>b.u-a.u),l=all.filter(p=>p.t.toLowerCase().includes(q)),cv=l.length?await Store.many('texts',l.map(p=>'cv_'+p.id)):[],p0=all[0],lc=!q&&p0&&p0.last?await Store.get('chapters',p0.last):null;
+if(seq!==rSeq)return;const box=$('#plist');box.replaceChildren();box.className=lst?'lst':'';$('#pc').textContent=`(${l.length})`;$('#vb use').setAttribute('href','#i-'+(lst?'grid':'al'));
+if(!l.length)box.append(E('p','mu',q?'Tidak ada novel yang cocok.':'Belum ada proyek. Ketuk tombol + untuk mulai menulis.'));
+l.forEach((p,k)=>{const src=cv[k]&&cv[k].text,r=E('div','card bk'),info=E('div','bi'),tx=E('div','grow'),m=Ib('more','Menu');tx.append(E('b','',p.t),E('div','mu',p.n+' bab • '+ago(p.u)));
+m.onclick=e=>{e.stopPropagation();pmenu(p,!!src)};info.append(tx,m);r.append(cover(p,src),info);r.onclick=()=>openP(p);box.append(r)});
+const ct=$('#cont');ct.replaceChildren();if(lc&&!lc.del){const cd=E('div','card row'),x=E('div','grow',`Lanjutkan: ${p0.t} • ${lc.t}`);cd.append(x,E('span','','→'));cd.onclick=()=>openP(p0,1);ct.append(cd)}}
+function pmenu(p,ada){sheet(p.t,[[ada?'Ganti sampul':'Pasang sampul',()=>{cvP=p;$('#cvf').click()}],...(ada?[['Hapus sampul',async()=>{await put('texts',{id:'cv_'+p.id,text:''});renderLib()}]]:[]),['Ubah nama',async()=>{const n=await ask('Nama proyek',p.t);if(n&&n.trim()){p.t=n.trim();await put('projects',p);if(P&&P.id==p.id)P.t=p.t;renderLib()}}],['Novel Notes',()=>openNN(p,'lib')],['Ekspor...',()=>exportMenu(p)],['Hapus proyek',()=>delP(p),1]])}
+/* Sampul: potong tengah ke rasio 2:3, perkecil (maks. 600x900), simpan JPEG */
+function kompres(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{try{const W=im.naturalWidth,H=im.naturalHeight,cw=Math.min(W,H*2/3),ch=cw*1.5,c=E('canvas');c.width=Math.max(2,Math.min(600,Math.round(cw)));c.height=Math.round(c.width*1.5);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality='high';x.drawImage(im,(W-cw)/2,(H-ch)/2,cw,ch,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))}catch(e){no(e)}finally{URL.revokeObjectURL(u)}};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
+$('#cvf').onchange=async e=>{const f=e.target.files[0],p=cvP;e.target.value='';if(!f||!p)return;if(f.size>25*2**20)return toast('Gambar terlalu besar (maks 25 MB)');try{await put('texts',{id:'cv_'+p.id,text:await kompres(f)});renderLib();toast('Sampul dipasang')}catch(x){toast('Gambar tidak bisa dibaca')}};
+const cekSampul=t=>{try{const d=JSON.parse(t).data;return d.length<15e5&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d)?d:''}catch(e){return''}};
+$('#sb').onclick=()=>{const i=$('#q');i.hidden=!i.hidden;if(i.hidden){i.value='';renderLib()}else i.focus()};
+$('#vb').onclick=()=>{lst=!lst;put('settings',{k:'view',v:lst});renderLib()};
 async function delP(p){if(!await yes(`Hapus "${p.t}" beserta semua babnya? Tindakan ini tidak bisa dibatalkan.`))return;const ids=(await chapsOf(p.id,1)).map(c=>c.id);await Store.delProject(p.id,ids);if(P&&P.id==p.id){P=C=null}renderLib()}
 async function newP(){const t=await ask('Judul proyek baru');if(!t||!t.trim())return;const p={id:uid(),t:t.trim(),u:Date.now(),n:0};await put('projects',p);openP(p,1)}
 async function openP(p,ed){await flush();if(dirty)return toast('Tulisan belum tersimpan, coba lagi sebentar.');C=null;P=p;chs=await chapsOf(p.id);if(!chs.length)await addCh();if(ed)return openC(chs.find(c=>c.id==p.last)||chs[0]);$('#cq').value='';chBack='lib';renderCh();show('chap')}
@@ -363,7 +395,7 @@ async function openP(p,ed){await flush();if(dirty)return toast('Tulisan belum te
 function setSt(ok,m){const s=$('#st');s.textContent=m||(ok?'● Tersimpan':'● Belum disimpan');s.className=ok?'ok':'no'}
 function hdr(){$('#h1').textContent=P.t;$('#h2').textContent=C.t+' ▾'}
 async function addCh(){await flush();const c={id:uid(),pid:P.id,o:chs.length?Math.max(...chs.map(x=>x.o))+1:0,t:'Bab '+pad(chs.length+1),w:0};chs.push(c);P.n=chs.length;P.u=Date.now();await Store.addChapter(c,P);return c}
-async function openC(c){await flush();if(dirty)return toast('Tulisan belum tersimpan, coba lagi sebentar.');const t=await Store.get('texts',c.id);C=c;savedTx[c.id]=t?t.text:'';$('#ta').value=t?t.text:'';$('#ct').value=c.t;P.last=c.id;put('projects',P);hdr();count();{const w=stats($('#ta').value)[0];if(C.w!==w){C.w=w;put('chapters',{...C})}}setSt(true);show('ed');$('#ta').scrollTop=0}
+async function openC(c){let t;do{await flush();if(dirty)return toast('Tulisan belum tersimpan, coba lagi sebentar.');t=await Store.get('texts',c.id)}while(dirty);wClose();wkClose(false);WU=[];C=c;savedTx[c.id]=t?t.text:'';$('#ta').value=t?t.text:'';uOpen(c.id,$('#ta').value);$('#ct').value=c.t;P.last=c.id;put('projects',P);hdr();count();{const w=stats($('#ta').value)[0];if(C.w!==w){C.w=w;put('chapters',{...C})}}setSt(true);show('ed');$('#ta').scrollTop=0}
 let sv=Promise.resolve(),fails=0;const savedTx={};
 const save=()=>sv=sv.then(doSave);
 async function doSave(){if(!dirty||!C)return;dirty=false;dirtySince=0;const cur=C,pj=P,x=$('#ta').value;cur.t=$('#ct').value.trim()||'Tanpa judul';cur.w=statsC(x)[0];pj.u=Date.now();const c={...cur},p={...pj};
@@ -377,12 +409,12 @@ $('#dc').onclick=()=>{$('#dw').classList.remove('on');lockWin()};$('#dr').onclic
 function touch(){dirty=true;if(!dirtySince)dirtySince=Date.now();setSt(false);clearTimeout(timer);const base=$('#ta').value.length>153600?2000:1000;timer=setTimeout(save,Math.min(base,Math.max(0,8000-(Date.now()-dirtySince))));clearTimeout(cnt);cnt=setTimeout(count,250)}
 
 /* ===== Bab ===== */
-function renderCh(){const q=$('#cq').value.toLowerCase(),box=$('#clist');box.replaceChildren();$('#ptit').textContent=P.t;$('#pn').textContent=chs.length+' bab';
+function renderCh(){const q=$('#cq').value.toLowerCase(),box=$('#clist');box.replaceChildren();$('#ptit').textContent=P.t;$('#pn').textContent=chs.length+' bab • '+fmt(chs.reduce((n,c)=>n+(c.w||0),0))+' kata';
 chs.forEach((c,i)=>{if(!c.t.toLowerCase().includes(q))return;const r=E('div','row crow'+(C&&C.id==c.id?' cur':'')),b=E('div','grow');b.append(E('b','',`${i+1}. ${c.t}`),E('div','mu',fmt(c.w||0)+' kata'));r.append(b);
 if(reord){const u=Ib('up','Naik'),d=Ib('down','Turun');u.onclick=()=>mv(i,-1);d.onclick=()=>mv(i,1);r.append(u,d)}
 else{const m=Ib('more','Menu');m.onclick=e=>{e.stopPropagation();cmenu(c)};r.append(m);r.onclick=()=>openC(c)}box.append(r)})}
 async function mv(i,d){const j=i+d;if(j<0||j>=chs.length)return;[chs[i],chs[j]]=[chs[j],chs[i]];chs.forEach((c,k)=>c.o=k);const a=chs.map(c=>({...c}));await Store.putAll('chapters',a);renderCh()}
-function cmenu(c){sheet(c.t,[['Ubah nama',async()=>{const n=await ask('Judul bab',c.t);if(n&&n.trim()){c.t=n.trim();await put('chapters',{...c});if(C&&C.id==c.id)$('#ct').value=c.t;renderCh()}}],['Ekspor bab (.txt)',()=>expoCh(c)],['Hapus bab',async()=>{if(!await yes(`Pindahkan "${c.t}" ke Tempat Sampah? Kamu masih bisa memulihkannya dari Daftar Bab.`,'Pindahkan'))return;chs=chs.filter(x=>x!=c);P.n=chs.length;c.del=Date.now();await Store.saveChP(c,P);if(C&&C.id==c.id){C=null;dirty=false}renderCh();trSync()},1]])}
+function cmenu(c){sheet(c.t,[['Ubah nama',async()=>{const n=await ask('Judul bab',c.t);if(n&&n.trim()){c.t=n.trim();await put('chapters',{...c});if(C&&C.id==c.id)$('#ct').value=c.t;renderCh()}}],['Ekspor bab (.txt)',()=>expoCh(c)],['Hapus bab',async()=>{if(!await yes(`Pindahkan "${c.t}" ke Tempat Sampah? Kamu masih bisa memulihkannya dari Daftar Bab.`,'Pindahkan'))return;await flush();if(dirty)return toast('Tulisan belum tersimpan, coba lagi sebentar.');const cur=C&&C.id==c.id,i=chs.indexOf(c),vis=DESK.matches&&($('#ed').classList.contains('on')||$('#nn').classList.contains('on'));chs=chs.filter(x=>x!=c);P.n=chs.length;c.del=Date.now();if(cur){C=null;dirty=false}await Store.saveChP(c,P);renderCh();trSync();if(cur&&vis)await openC(chs[Math.min(i,chs.length-1)]||await addCh())},1]])}
 
 /* ===== Berkas & Cadangan ===== */
 async function renderFiles(){const l=(await Store.all('projects')).sort((a,b)=>b.u-a.u),box=$('#flist');box.replaceChildren();
@@ -390,16 +422,17 @@ for(const p of l){const r=E('div','card row'),b=E('div','grow'),x=E('button','bt
 if(!l.length)box.append(E('p','mu','Belum ada folder proyek.'));
 const ps=navigator.storage&&navigator.storage.persisted?await navigator.storage.persisted():false;$('#pst').textContent=ps?'Penyimpanan permanen: aktif.':'Penyimpanan permanen: belum aktif, browser masih boleh menghapus data saat memori HP penuh.';const sz=b=>b<1048576?Math.round(b/1024)+' KB':b<1073741824?(b/1048576).toFixed(1)+' MB':(b/1073741824).toFixed(1)+' GB',es=navigator.storage&&navigator.storage.estimate?await navigator.storage.estimate():null;$('#use').textContent=es?`Terpakai (perkiraan): ${sz(es.usage)}.`:'';const lb=await Store.get('settings','lb');$('#lb').textContent='Cadangan terakhir: '+(lb?new Date(lb.v).toLocaleString('id-ID'):'Belum pernah')}
 async function expo(list){await flush();await ntFlush();const fs=[],used=new Set();
-for(const p of list){const cs=await chapsOf(p.id),ts=await Store.many('texts',cs.map(c=>c.id));let fo=safe(p.t),k=2;while(used.has(fo.toLowerCase()))fo=safe(p.t)+' ('+(k++)+')';used.add(fo.toLowerCase());const nms=cs.map((c,i)=>`${pad(i+1)} - ${safe(c.t)}.txt`);cs.forEach((c,i)=>fs.push({name:`${fo}/${nms[i]}`,text:ts[i]?ts[i].text:''}));if(cs.length)fs.push({name:`${fo}/_Info.json`,text:JSON.stringify({id:p.id,novel:p.t,bab:cs.map((c,i)=>({file:nms[i],judul:c.t}))},null,1)});const nt=await Store.get('texts','n_'+p.id);if(nt&&nt.text.trim())fs.push({name:`${fo}/_Catatan.txt`,text:nt.text});const nv=await getNN(p.id);if(nv.chars.length||nv.world.length)fs.push({name:`${fo}/_NovelNotes.json`,text:JSON.stringify({chars:nv.chars.map(x=>({n:x.n,a:x.a,p:x.p||'',l:x.l||'',c:x.c||'',off:x.off?1:0})),world:nv.world.map(x=>({t:x.t,d:x.d}))},null,1)})}
+for(const p of list){const cs=await chapsOf(p.id),ts=await Store.many('texts',cs.map(c=>c.id));let fo=safe(p.t),k=2;while(used.has(fo.toLowerCase()))fo=safe(p.t)+' ('+(k++)+')';used.add(fo.toLowerCase());const nms=cs.map((c,i)=>`${pad(i+1)} - ${safe(c.t)}.txt`);cs.forEach((c,i)=>fs.push({name:`${fo}/${nms[i]}`,text:ts[i]?ts[i].text:''}));if(cs.length)fs.push({name:`${fo}/_Info.json`,text:JSON.stringify({id:p.id,novel:p.t,bab:cs.map((c,i)=>({file:nms[i],judul:c.t}))},null,1)});const nt=await Store.get('texts','n_'+p.id);if(nt&&nt.text.trim())fs.push({name:`${fo}/_Catatan.txt`,text:nt.text});const sp=await Store.get('texts','cv_'+p.id);if(sp&&sp.text)fs.push({name:`${fo}/_Sampul.json`,text:JSON.stringify({data:sp.text})});const nv=await getNN(p.id);if(nv.chars.length||nv.world.length)fs.push({name:`${fo}/_NovelNotes.json`,text:JSON.stringify({chars:nv.chars.map(x=>({n:x.n,a:x.a,p:x.p||'',l:x.l||'',c:x.c||'',off:x.off?1:0})),world:nv.world.map(x=>({t:x.t,d:x.d}))},null,1)})}
 if(!fs.length)return toast('Belum ada bab untuk diekspor');
 if(!await dlf((list.length==1?safe(list[0].t):'LocalWriter-cadangan-'+new Date().toISOString().slice(0,10))+'.zip',zip(fs)))return;
 await put('settings',{k:'lb',v:Date.now()});toast('ZIP dibuat');if($('#files').classList.contains('on')||$('#backup').classList.contains('on'))renderFiles();if($('#lib').classList.contains('on'))renderLib()}
 function choose(m,opts){return new Promise(r=>{const o=E('div','ov'),s=E('div','sh'),end=x=>{o.remove();r(x)},pp=E('p','',m);pp.style.whiteSpace='pre-line';s.append(pp);for(const[k,l]of opts){const b=E('button','btn',l);b.onclick=()=>end(k);s.append(b)}const c=E('button','btn','Batal');c.onclick=()=>end(null);s.append(c);o.append(s);document.body.append(o)})}
 $('#imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>ZL.file)return toast('ZIP terlalu besar (maks 50 MB)');
-try{await flush();const g={};for(const x of await unzip(await f.arrayBuffer())){if(!/\.txt$|_NovelNotes\.json$|_Info\.json$/i.test(x.name))continue;const p=x.name.split('/'),fo=(p.length>1?p[0]:f.name.replace(/\.zip$/i,'')).trim().slice(0,200)||'Novel impor';(g[fo]=g[fo]||[]).push({fn:p[p.length-1],text:x.text})}
+try{await flush();const g={};for(const x of await unzip(await f.arrayBuffer())){if(!/\.txt$|_NovelNotes\.json$|_Info\.json$|_Sampul\.json$/i.test(x.name))continue;const p=x.name.split('/');if(p[0]==='__MACOSX')continue;const fn=p.pop(),dir=p.join('/');(g[dir]=g[dir]||[]).push({fn,text:x.text})}
 const exs=await Store.all('projects'),ex=exs.map(p=>p.t),ids=new Set(exs.map(p=>p.id)),en=[];
-for(const fo in g){const nn=g[fo].find(x=>x.fn=='_Catatan.txt'),nv=g[fo].find(x=>x.fn=='_NovelNotes.json'),fi=g[fo].find(x=>x.fn=='_Info.json'),inf=(()=>{try{return JSON.parse(fi.text)||{}}catch(e){return{}}})(),ti=typeof inf.novel=='string'&&inf.novel.trim()?inf.novel.trim().slice(0,200):fo,bt=fn=>{const b=Array.isArray(inf.bab)?inf.bab.find(y=>y&&y.file===fn):null;return b&&typeof b.judul=='string'&&b.judul.trim()?b.judul.trim().slice(0,200):''},l=g[fo].filter(x=>x.fn!='_Catatan.txt'&&x.fn!='_NovelNotes.json'&&x.fn!='_Info.json').sort((a,b)=>a.fn.localeCompare(b.fn,undefined,{numeric:true})),rid=typeof inf.id=='string'&&/^[A-Za-z0-9_-]{4,40}$/.test(inf.id)?inf.id:'',m=rid?exs.find(p=>p.id===rid):(fi?null:exs.find(p=>p.t===ti));
-en.push({nn,nv,l,ti,bt,rid,m})}
+for(const dir in g){const fo=(dir.split('/').pop()||f.name.replace(/\.zip$/i,'')).trim().slice(0,200)||'Novel impor',nn=g[dir].find(x=>x.fn=='_Catatan.txt'),nv=g[dir].find(x=>x.fn=='_NovelNotes.json'),fi=g[dir].find(x=>x.fn=='_Info.json'),inf=(()=>{try{return JSON.parse(fi.text)||{}}catch(e){return{}}})(),ti=typeof inf.novel=='string'&&inf.novel.trim()?inf.novel.trim().slice(0,200):fo,bt=fn=>{const b=Array.isArray(inf.bab)?inf.bab.find(y=>y&&y.file===fn):null;return b&&typeof b.judul=='string'&&b.judul.trim()?b.judul.trim().slice(0,200):''},l=g[dir].filter(x=>x.fn!='_Catatan.txt'&&x.fn!='_NovelNotes.json'&&x.fn!='_Info.json'&&x.fn!='_Sampul.json').sort((a,b)=>a.fn.localeCompare(b.fn,undefined,{numeric:true})),rid=typeof inf.id=='string'&&/^[A-Za-z0-9_-]{4,40}$/.test(inf.id)?inf.id:'',m=rid?exs.find(p=>p.id===rid):(fi?null:exs.find(p=>p.t===ti));
+const sp=g[dir].find(x=>x.fn=='_Sampul.json'),cv=sp?cekSampul(sp.text):'';
+en.push({cv,nn,nv,l,ti,bt,rid,m})}
 if(en.length>ZL.novels)throw zerr('Terlalu banyak novel di ZIP (maks '+ZL.novels+')');
 const cf=en.filter(x=>x.m);let act='salin';
 if(cf.length){const nm=cf.slice(0,3).map(x=>'• '+x.m.t).join('\n')+(cf.length>3?'\n• dan '+(cf.length-3)+' lainnya':'');
@@ -413,7 +446,7 @@ const ov=x.m&&act=='timpa',pid=ov?x.m.id:(x.rid&&!ids.has(x.rid)?x.rid:uid());id
 const p={id:pid,t:ov?x.m.t:(x.m||ex.includes(x.ti)?x.ti+' (impor)':x.ti),u:Date.now(),n:l.length},
 cs=l.map((y,i)=>({id:uid(),pid:p.id,o:i,t:bt(y.fn)||y.fn.replace(/\.txt$/i,'').replace(/^\d+\s*-\s*/,'')||'Bab '+(i+1),w:stats(y.text)[0]})),
 old=ov?(await chapsOf(pid)).map(c=>c.id):[];
-jobs.push({p,cs,l,nn,nv,old,ov})}
+jobs.push({p,cs,l,nn,nv,old,ov,cv:x.cv})}
 jobs.forEach(j=>{j.nvo=j.nv?cleanNN(j.nv.text,j.p.id):null});if(jobs.length)await Store.importJobs(jobs);
 for(const j of jobs){if(j.ov){ow++;if(P&&P.id==j.p.id){P=C=null}}else n++}
 toast([n&&n+' proyek diimpor',ow&&ow+' ditimpa',sk&&sk+' dilewati'].filter(Boolean).join(', ')||'Tidak ada file .txt di ZIP');renderFiles()}catch(err){toast(err&&err.zip?err.message:'File ZIP tidak valid')}};
@@ -429,7 +462,7 @@ $('#sf').onchange=e=>setCfg('ff',e.target.value);$('#ss').onchange=e=>setCfg('fs
 $$('[data-a]').forEach(b=>b.onclick=()=>setCfg('al',b.dataset.a));$$('[data-th]').forEach(b=>b.onclick=()=>setCfg('th',b.dataset.th));
 $('#sr').onclick=()=>{cfg={...DEF};applyCfg();put('settings',{k:'cfg',v:cfg})};
 $('#sd').onclick=$('#sx').onclick=()=>$('#set').classList.remove('on');
-$('#gs').onclick=$('#gs2').onclick=$('#aa').onclick=()=>$('#set').classList.add('on');
+$('#gs2').onclick=$('#aa').onclick=()=>$('#set').classList.add('on');
 
 /* ===== Unduh, ekspor teks ===== */
 async function dlf(name,data){const dl=window.claude&&claude.use?await claude.use('downloads'):null;
@@ -460,7 +493,7 @@ async function snapNow(){await flush();const x=$('#ta').value;if(!x.trim())retur
 const dt=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 async function hist(){if(!C)return;await flush();await Store.pruneVersions(C.id);const l=(await Store.versionsOf(C.id)).sort((a,b)=>b.t-a.t);
 sheet('Riwayat versi (maks. 5)',[['Simpan versi sekarang',snapNow],...l.map(v=>[`${dt(v.t)} • ${fmt(v.w)} kata`,()=>restore(v)])])}
-async function restore(v){if(!await yes(`Kembalikan ke versi ${dt(v.t)}? Versi saat ini disimpan dulu.`,'Kembalikan'))return;await snap($('#ta').value);$('#ta').value=v.text;touch();await save();count();toast('Versi dikembalikan')}
+async function restore(v){if(!await yes(`Kembalikan ke versi ${dt(v.t)}? Versi saat ini disimpan dulu.`,'Kembalikan'))return;await snap($('#ta').value);$('#ta').value=v.text;uNote();touch();await save();count();toast('Versi dikembalikan')}
 
 /* ===== Cari & ganti ===== */
 const rx=(f,cs)=>new RegExp(f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),cs?'g':'gi');
@@ -473,14 +506,14 @@ if(!rep)return;const r=$('#fp').value;
 if(!await yes(`Ganti ${fmt(tot)} kemunculan di ${hit.length} bab?\n${hit.slice(0,8).map(h=>`• ${chs[h[0]].t} (${h[1]})`).join('\n')}${hit.length>8?'\n…':''}\nVersi lama tiap bab disimpan di riwayat.`,'Ganti'))return;
 const nt=hit.map(h=>h[2].replace(re,()=>r));
 P.u=Date.now();{const rh=hit.map((h,k)=>{const c=chs[h[0]];c.w=stats(nt[k])[0];return{v:{id:uid()+k,cid:c.id,t:Date.now(),text:h[2],w:stats(h[2])[0]},c:{...c},text:nt[k]}});await Store.replaceAll(rh,{...P})};
-hit.forEach((h,k)=>{savedTx[chs[h[0]].id]=nt[k];if(C&&chs[h[0]].id==C.id){$('#ta').value=nt[k];count()}});
+hit.forEach((h,k)=>{savedTx[chs[h[0]].id]=nt[k];if(C&&chs[h[0]].id==C.id){$('#ta').value=nt[k];uNote();count()}});
 out.textContent=`Selesai: ${fmt(tot)} diganti di ${hit.length} bab.`;renderCh()}
 
 /* ===== Catatan proyek ===== */
 let nt2,ntP=null,ntSince=0;
 const ntFlush=async()=>{clearTimeout(nt2);ntSince=0;if(!ntP)return;const x=ntP;ntP=null;await put('texts',x)};
 async function notesOpen(){$('#nta').value=NTX;$('#nt').classList.add('on')}
-async function notesClose(){ntP={id:'n_'+NP.id,text:$('#nta').value};await ntFlush();NTX=$('#nta').value;renderNN();$('#nt').classList.remove('on')}
+async function notesClose(){ntP={id:'n_'+NP.id,text:$('#nta').value};await ntFlush();NTX=$('#nta').value;renderNN();$('#nta').blur();$('#nt').classList.remove('on')}
 $('#nta').oninput=()=>{NTX=$('#nta').value;ntP={id:'n_'+NP.id,text:NTX};if(!ntSince)ntSince=Date.now();clearTimeout(nt2);nt2=setTimeout(ntFlush,Math.min(1000,Math.max(0,8000-(Date.now()-ntSince))))};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)ntFlush()});addEventListener('pagehide',ntFlush);
 $('#fg').onclick=()=>frun(0);$('#fa').onclick=()=>frun(1);$('#fx2').onclick=()=>$('#fr').classList.remove('on');
@@ -501,9 +534,9 @@ function askN(t,fs,del){return new Promise(r=>{const o=E('div','ov'),s=E('div','
 ins=fs.map(f=>{if(f.chk){const l=E('label','mu'),cb=E('input');cb.type='checkbox';cb.checked=!!f.v;l.append(cb,' '+f.ph);l.style.cssText='display:block;margin-top:14px';els.push(l);return cb}
 if(f.lb){const lb=E('div','mu',f.lb);lb.style.cssText='margin-top:10px;font-size:12px';els.push(lb)}
 const i=E(f.big?'textarea':'input','in');i.placeholder=f.ph;i.value=f.v||'';i.maxLength=f.max;i.style.marginTop=f.lb?'4px':'10px';if(f.big){i.style.height=(f.h||90)+'px';i.style.resize='none';i.style.font='inherit'}els.push(i);return i}),
-c=E('button','btn','Batal'),k=E('button','btn pri','Simpan');c.onclick=()=>end(null);k.onclick=()=>end(ins.map(i=>i.type=='checkbox'?(i.checked?'1':''):i.value.trim()));
-w.append(c,k);s.append(E('b','',t),...els,w);if(del){const d=E('button','btn dn','Hapus');d.onclick=()=>end('del');s.append(d)}o.append(s);document.body.append(o);ins[0].focus()})}
-async function openNN(p,from){await ntFlush();NP=p;nfrom=from;NN=await getNN(p.id);const nt0=await Store.get('texts','n_'+p.id);NTX=nt0?nt0.text:'';nsel=null;$('#nph').textContent=p.t;renderNN();show('nn')}
+c=E('button','btn','Batal'),k=E('button','btn pri','Simpan');c.onclick=()=>end(null);k.onclick=()=>{if(!ins[0].value.trim()){toast('Nama belum diisi');return ins[0].focus()}end(ins.map(i=>i.type=='checkbox'?(i.checked?'1':''):i.value.trim()))};
+w.append(c,k);s.append(E('b','',t),...els,w);if(del){const d=E('button','btn dn','Hapus');d.onclick=()=>end('del');s.append(d)}o.append(s);document.body.append(o);if(!ins[0].value)ins[0].focus()})}
+async function openNN(p,from){await ntFlush();NP=p;nfrom=from;NN=await getNN(p.id);const nt0=await Store.get('texts','n_'+p.id);NTX=nt0?nt0.text:'';nsel=null;$('#nph').textContent=p.t;$('#nn').classList.toggle('lain',!P||P.id!==p.id);renderNN();show('nn')}
 function renderNN(){const g=$('#nchars');g.replaceChildren();
 for(const c of NN.chars){const b=E('button','av'+(c.id==nsel?' on':''),ini(c.n));b.onclick=()=>{nsel=nsel==c.id?null:c.id;renderNN()};g.append(b)}
 if(!NN.chars.length)g.append(E('span','mu','Belum ada karakter'));
@@ -587,10 +620,10 @@ WC=(WC+d+WM.length)%WM.length;const c=L.querySelector(`mark[data-k="${WC}"]`);c.
 const wPush=()=>{WU.push($('#ta').value);if(WU.length>10)WU.shift()};
 async function wBackup(){if(!WS){WS=1;await snap($('#ta').value)}}
 async function wRep(){if(!WM.length||WM.length>5000)return;await wBackup();const m=WM[WC],t=$('#ta'),v=t.value,r=$('#wp').value;wPush();
-t.value=v.slice(0,m.i)+r+v.slice(m.i+m.l);touch();count();const after=m.i+r.length;wFind(1);const j=WM.findIndex(x=>x.i>=after);WC=j<0?0:j;wDraw()}
+t.value=v.slice(0,m.i)+r+v.slice(m.i+m.l);uNote();touch();count();const after=m.i+r.length;wFind(1);const j=WM.findIndex(x=>x.i>=after);WC=j<0?0:j;wDraw()}
 async function wAll(){const n=WM.length;if(!n||n>5000)return;if(!await yes(`Ganti ${fmt(n)} kemunculan di bab ini? Kamu masih bisa menekan Urungkan.`,'Ganti'))return;
-await wBackup();const t=$('#ta'),re=wRe(),r=$('#wp').value;wPush();t.value=t.value.replace(re,()=>r);touch();count();WC=0;wFind(1);toast(`${fmt(n)} diganti`)}
-function wUn(){if(!WU.length)return toast('Tidak ada yang bisa diurungkan');$('#ta').value=WU.pop();touch();count();wFind(1)}
+await wBackup();const t=$('#ta'),re=wRe(),r=$('#wp').value;wPush();t.value=t.value.replace(re,()=>r);uNote();touch();count();WC=0;wFind(1);toast(`${fmt(n)} diganti`)}
+function wUn(){if(!WU.length)return toast('Tidak ada yang bisa diurungkan');$('#ta').value=WU.pop();uNote();touch();count();wFind(1)}
 function wOpen(q,cs){const t=$('#ta');if(q==null){const s=t.value.slice(t.selectionStart,t.selectionEnd);q=s&&s.length<=80&&!/\n/.test(s)?s:$('#wq').value}
 $('#wq').value=q||'';if(cs!=null)$('#wcs').checked=cs;WU=[];WS=0;$('#wbar').classList.add('on');$('#ed').classList.add('wf');arm();wFind();$('#wq').focus()}
 function wClose(){if(!wOn())return;const m=WM[WC];$('#wbar').classList.remove('on');$('#ed').classList.remove('wf');const t=$('#ta');
@@ -605,7 +638,9 @@ $('#wrep').onclick=wRep;$('#wall').onclick=wAll;$('#wun').onclick=wUn;
 let armed=false;
 const arm=()=>{if(!armed){armed=true;try{history.pushState({lw:1},'')}catch(e){}}};
 const ovs=()=>[...document.querySelectorAll('.ov')].filter(o=>!o.id||o.classList.contains('on'));
-new MutationObserver(()=>{if(ovs().length)arm()}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+/* Tutup keyboard kalau fokus masih di kolom ketik di luar panel yang terbuka */
+const tutupKb=()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!ovs().some(o=>o.contains(a)))a.blur()};
+new MutationObserver(()=>{if(ovs().length){arm();tutupKb()}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 addEventListener('popstate',async()=>{armed=false;const o=ovs().pop();
 if(o){arm();if(o.id=='dw')return;const x={set:'#sx',fr:'#fx2',nt:'#nx'}[o.id];if(x)$(x).click();else{const b=[...o.querySelectorAll('button')].find(b=>b.textContent=='Batal');b?b.click():o.remove()}return}
 const cur=document.querySelector('.scr.on').id;
@@ -614,13 +649,29 @@ arm();
 if(cur=='ed'){if($('#ed').classList.contains('wko')){wkClose();return}if($('#wbar').classList.contains('on')){wClose();return}if($('#ed').classList.contains('focus')){$('#ed').classList.remove('focus');return}await flush();$('#cq').value='';chBack='lib';renderCh();show('chap')}
 else if(cur=='chap')show(chBack=='ed'&&C?'ed':'lib');else if(cur=='nn')show(nfrom);else show('lib')});
 
+/* ===== Urungkan / Ulangi (riwayat sendiri, per bab, maks. 100 langkah) ===== */
+let UU=[],UR=[],uV='',uId=null,uK='',uT=0;
+function uOpen(id,v){if(id!==uId||v!==uV){UU=[];UR=[]}uId=id;uV=v;uK=''}
+/* Ketikan beruntun digabung per kata; tempel, ganti, dll. jadi satu langkah sendiri */
+function uNote(e){const v=$('#ta').value;if(v===uV)return;const t=(e&&e.inputType)||'',k=/^insert(Text|CompositionText)$/.test(t)?'i':/^deleteContent/.test(t)?'d':'',now=Date.now();
+const gabung=k&&k===uK&&now-uT<1000&&!(k==='i'&&/\s$/.test((e&&e.data)||''));
+if(!gabung){UU.push(uV);if(UU.length>100)UU.shift()}UR=[];uV=v;uK=k;uT=now}
+function uGo(from,to,kosong){if(!from.length)return toast(kosong);const t=$('#ta'),a=uV,b=from.pop(),sc=t.scrollTop;to.push(a);uV=b;uK='';
+let p=0,s=0;const m=Math.min(a.length,b.length);while(p<m&&a[p]===b[p])p++;while(s<m-p&&a[a.length-1-s]===b[b.length-1-s])s++;
+t.value=b;touch();count();if(wOn())return wFind(1);
+const c=b.length-s;t.focus({preventScroll:true});t.setSelectionRange(c,c);const y=posTop(t,c);t.scrollTop=y<sc||y>sc+t.clientHeight-40?Math.max(0,y-t.clientHeight/3):sc}
+const undo=()=>uGo(UU,UR,'Tidak ada yang bisa diurungkan'),redo=()=>uGo(UR,UU,'Tidak ada yang bisa diulangi');
+/* Ctrl+Z / menu "Urungkan" bawaan diarahkan ke riwayat yang sama */
+$('#ta').addEventListener('beforeinput',e=>{if(e.inputType==='historyUndo'){e.preventDefault();undo()}else if(e.inputType==='historyRedo'){e.preventDefault();redo()}});
+$('#ta').addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k==='y'){e.preventDefault();redo()}});
+
 /* ===== Event ===== */
 
 
-$('#ta').oninput=$('#ct').oninput=touch;$('#ta').onblur=flush;
+$('#ta').oninput=e=>{uNote(e);touch()};$('#ct').oninput=touch;$('#ta').onblur=flush;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});addEventListener('pagehide',flush);
 $('.tb').onpointerdown=e=>e.preventDefault();
-$('#un').onclick=()=>{$('#ta').focus();document.execCommand('undo')};$('#re').onclick=()=>{$('#ta').focus();document.execCommand('redo')};
+$('#un').onclick=undo;$('#re').onclick=redo;
 $('#eb').onclick=async()=>{await flush();$('#cq').value='';chBack='lib';renderCh();show('chap')};
 $('#hd').onclick=async()=>{await flush();chBack='ed';renderCh();show('chap')};
 $('#cb').onclick=()=>chBack=='ed'&&C?show('ed'):show('lib');
@@ -629,11 +680,12 @@ $('#ca').onclick=async()=>{openC(await addCh())};
 $('#ro').onclick=()=>{reord=!reord;$('#ro').textContent=reord?'Selesai Mengurutkan':'Urutkan Bab';renderCh()};
 $('#fb').onclick=$('#xf').onclick=()=>$('#ed').classList.toggle('focus');
 async function upd(){if(!await yes('Ambil versi terbaru aplikasi? Data novelmu tidak dihapus.','Perbarui'))return;await flush();await ntFlush();if(dirty)return toast('Tulisan belum tersimpan, coba lagi sebentar.');
-try{if(navigator.serviceWorker)await Promise.all((await navigator.serviceWorker.getRegistrations()).map(r=>r.unregister()));if(window.caches)await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}
+try{const r=await fetch('index.html',{method:'HEAD',cache:'no-store'});if(!r.ok)throw 0}catch(e){return toast('Tidak ada koneksi, pembaruan dibatalkan.')}
+try{if(navigator.serviceWorker)await Promise.all((await navigator.serviceWorker.getRegistrations()).filter(r=>r.scope===new URL('./',location.href).href).map(r=>r.unregister()));if(window.caches)await Promise.all((await caches.keys()).filter(k=>k.startsWith('lw-')).map(k=>caches.delete(k)))}catch(e){}
 toast('Memuat versi terbaru...');setTimeout(()=>location.reload(),300)}
 $('#up').onclick=upd;$('#np').onclick=newP;{let kbW=0,kbM=0;const kbChk=()=>{const v=window.visualViewport,h=v?v.height:innerHeight,w=v?v.width:innerWidth;if(w!==kbW){kbW=w;kbM=0}kbM=Math.max(kbM,h);const op=h<kbM-120;document.body.classList.toggle('sq',op&&document.activeElement===$('#q'))};if(window.visualViewport)visualViewport.addEventListener('resize',kbChk);window.addEventListener('orientationchange',()=>{kbM=0});$('#q').addEventListener('blur',()=>document.body.classList.remove('sq'));kbChk()}$('#ea').onclick=async()=>expo(await Store.all('projects'));$('#ia').onclick=()=>$('#imp').click();
 $$('#nav button[data-s]').forEach(b=>b.onclick=()=>show(b.dataset.s));
 
-(async()=>{await Store.open();const s=await Store.get('settings','cfg');if(s)cfg={...DEF,...s.v};lockWin();migV().catch(()=>{});applyCfg();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();show('lib');
+(async()=>{await Store.open();const s=await Store.get('settings','cfg');if(s)cfg={...DEF,...s.v};lst=!!((await Store.get('settings','view'))||{}).v;lockWin();migV().catch(()=>{});applyCfg();if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();show('lib');
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had)flush().then(()=>location.reload())})}})();
 </script></body></html>

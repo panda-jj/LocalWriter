@@ -113,8 +113,6 @@ h1{font:700 25px/1.25 LWMerri,serif;letter-spacing:-.01em}
 .seg{gap:8px}.seg button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:14px;font-size:12px;font-weight:600}.seg button.a{background:var(--sel);border-color:var(--ac);color:var(--ac)}
 .sh select{border-radius:12px}
 .toast{background:rgba(24,30,44,.94);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:550}
-.scr.on{animation:fi .18s ease}@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){.scr.on{animation:none}}
 #lib .hd{padding-bottom:4px}
 #chap .hd{background:linear-gradient(135deg,#0f4c64,#1d6b87);border:0;color:#fff}#chap .hd .ib{color:#fff}#chap .hd .ib:active{background:rgba(255,255,255,.16)}#chap h1{color:#fff}
 .fico{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:var(--sel);color:var(--ac);flex:none}
@@ -233,7 +231,7 @@ textarea.one.grow{flex:1}#q[hidden]{display:none}#cq{display:none}#cq.on{display
 <button class="btn act" id="ea"><span class="ico"><svg class="i"><use href="#i-upload"/></svg></span><span><b>Ekspor Semua Proyek</b><div class="mu">Simpan semua novel sebagai file ZIP</div></span></button>
 <button class="btn act" id="ia"><span class="ico"><svg class="i"><use href="#i-download"/></svg></span><span><b>Impor ZIP Cadangan</b><div class="mu">Pulihkan proyek dari ZIP (satu folder = satu proyek)</div></span></button>
 <input type="file" id="imp" accept=".zip,application/zip" hidden><button class="btn act" id="up"><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span><span><b>Perbarui Aplikasi</b><div class="mu">Ambil versi terbaru, data novel tidak dihapus</div></span></button>
-<div class="info"><svg class="i"><use href="#i-shield"/></svg><div><p id="use"></p><p id="pst"></p></div></div><p class="mu ver">LocalWriter v22.11</p></div></section>
+<div class="info"><svg class="i"><use href="#i-shield"/></svg><div><p id="use"></p><p id="pst"></p></div></div><p class="mu ver">LocalWriter v22.12</p></div></section>
 
 <section class="scr" id="chap"><div class="hd"><button class="ib" id="cb" aria-label="Kembali"><svg class="i"><use href="#i-back"/></svg></button><h1 class="grow" style="font-size:20px">Daftar Bab</h1><button class="ib" id="cs" aria-label="Cari bab"><svg class="i"><use href="#i-search"/></svg></button><button class="ib" id="ca" aria-label="Bab baru"><svg class="i"><use href="#i-plus"/></svg></button></div>
 <div class="pad"><textarea rows="1" wrap="off" autocomplete="off" enterkeyhint="done" id="cq" class="one in" placeholder="Cari bab..." oninput="renderCh()"></textarea><div class="card row"><div class="grow"><b id="ptit"></b><div class="mu" id="pn"></div></div></div><div id="clist"></div><button class="btn" id="ro">Urutkan Bab</button><button class="btn" id="cf">Cari di Semua Bab</button><button class="btn" id="cnn">Novel Notes</button><button class="btn" id="trb" hidden>Tempat Sampah</button></div></section>
@@ -379,7 +377,7 @@ const grad=t=>{const h=185+Math.abs([...t].reduce((a,c)=>(a*31+c.charCodeAt(0))|
 
 /* ===== Pustaka ===== */
 let rSeq=0,lst=false,cvP=null;
-const cover=(p,src)=>{const c=E('div','cv');if(src){const i=E('img');i.src=src;i.alt='';c.append(i)}else{const t=p.t.trim(),h=185+Math.abs([...t].reduce((a,ch)=>(a*31+ch.codePointAt(0))|0,7))%75;c.textContent=([...t][0]||'?').toUpperCase();c.style.background=`linear-gradient(145deg,hsl(${h} 45% 27%),hsl(${h+25} 50% 12%))`}return c};
+const cover=(p,src)=>{const c=E('div','cv');if(src){const i=E('img');i.decoding='sync';i.src=src;i.alt='';c.append(i)}else{const t=p.t.trim(),h=185+Math.abs([...t].reduce((a,ch)=>(a*31+ch.codePointAt(0))|0,7))%75;c.textContent=([...t][0]||'?').toUpperCase();c.style.background=`linear-gradient(145deg,hsl(${h} 45% 27%),hsl(${h+25} 50% 12%))`}return c};
 async function renderLib(){remind();const seq=++rSeq,q=$('#q').value.toLowerCase(),all=(await Store.all('projects')).sort((a,b)=>b.u-a.u),l=all.filter(p=>p.t.toLowerCase().includes(q)),cv=l.length?await Store.many('texts',l.map(p=>'cv_'+p.id)):[],p0=all[0],lc=!q&&p0&&p0.last?await Store.get('chapters',p0.last):null;
 if(seq!==rSeq)return;const box=$('#plist');box.replaceChildren();box.className=lst?'lst':'';$('#pc').textContent=`(${l.length})`;$('#vb use').setAttribute('href','#i-'+(lst?'grid':'al'));
 if(!l.length)box.append(E('p','mu',q?'Tidak ada novel yang cocok.':'Belum ada proyek. Ketuk tombol + untuk mulai menulis.'));

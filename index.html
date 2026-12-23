@@ -233,7 +233,7 @@ textarea.one.grow{flex:1}#q[hidden]{display:none}#cq{display:none}#cq.on{display
 <button class="btn act" id="ea"><span class="ico"><svg class="i"><use href="#i-upload"/></svg></span><span><b>Ekspor Semua Proyek</b><div class="mu">Simpan semua novel sebagai file ZIP</div></span></button>
 <button class="btn act" id="ia"><span class="ico"><svg class="i"><use href="#i-download"/></svg></span><span><b>Impor ZIP Cadangan</b><div class="mu">Pulihkan proyek dari ZIP (satu folder = satu proyek)</div></span></button>
 <input type="file" id="imp" accept=".zip,application/zip" hidden><button class="btn act" id="up"><span class="ico"><svg class="i"><use href="#i-refresh"/></svg></span><span><b>Perbarui Aplikasi</b><div class="mu">Ambil versi terbaru, data novel tidak dihapus</div></span></button>
-<div class="info"><svg class="i"><use href="#i-shield"/></svg><div><p id="use"></p><p id="pst"></p></div></div><p class="mu ver">LocalWriter v22.14</p></div></section>
+<div class="info"><svg class="i"><use href="#i-shield"/></svg><div><p id="use"></p><p id="pst"></p></div></div><p class="mu ver">LocalWriter v22.16</p></div></section>
 
 <section class="scr" id="chap"><div class="hd"><button class="ib" id="cb" aria-label="Kembali"><svg class="i"><use href="#i-back"/></svg></button><h1 class="grow" style="font-size:20px">Daftar Bab</h1><button class="ib" id="cs" aria-label="Cari bab"><svg class="i"><use href="#i-search"/></svg></button><button class="ib" id="ca" aria-label="Bab baru"><svg class="i"><use href="#i-plus"/></svg></button></div>
 <div class="pad"><textarea rows="1" wrap="off" autocomplete="off" enterkeyhint="done" id="cq" class="one in" placeholder="Cari bab..." oninput="renderCh()"></textarea><div class="card row"><div class="grow"><b id="ptit"></b><div class="mu" id="pn"></div></div></div><div id="clist"></div><button class="btn" id="ro">Urutkan Bab</button><button class="btn" id="cf">Cari di Semua Bab</button><button class="btn" id="cnn">Novel Notes</button><button class="btn" id="trb" hidden>Tempat Sampah</button></div></section>
@@ -373,6 +373,9 @@ function toast(m){const t=E('div','toast',m);document.body.append(t);setTimeout(
 function ask(t,v){return new Promise(r=>{const o=E('div','ov'),s=E('div','sh'),i=satu(),w=E('div','row'),c=E('button','btn','Batal'),k=E('button','btn pri','OK'),end=x=>{o.remove();r(x)};i.value=v||'';i.style.marginTop='12px';c.onclick=()=>end(null);k.onclick=()=>end(i.value);i.onkeydown=e=>{if(e.key=='Enter')end(i.value)};w.append(c,k);s.append(E('b','',t),i,w);o.append(s);document.body.append(o);i.focus();i.select()})}
 function yes(m,l){return new Promise(r=>{const o=E('div','ov'),s=E('div','sh'),w=E('div','row'),c=E('button','btn','Batal'),k=E('button','btn'+(l?' pri':' dn'),l||'Hapus'),end=x=>{o.remove();r(x)};c.onclick=()=>end(false);k.onclick=()=>end(true);w.append(c,k);const pp=E('p','',m);pp.style.whiteSpace='pre-line';s.append(pp,w);o.append(s);document.body.append(o)})}
 const DESK=matchMedia('(min-width:1024px)');DESK.onchange=()=>{if(DESK.matches&&P&&chs)renderCh()};
+/* Posisi baca terakhir tiap bab, disimpan di perangkat ini */
+const pulihPos=()=>{const t=$('#ta');if(!C||!t.clientHeight)return;try{const [y,h]=JSON.parse(localStorage.getItem('lw-pos-'+C.id))||[];if(h)t.scrollTop=y*t.scrollHeight/h}catch(e){}};
+$('#ta').addEventListener('scroll',()=>{const t=$('#ta');if(!C||!t.clientHeight)return;try{localStorage.setItem('lw-pos-'+C.id,JSON.stringify([Math.round(t.scrollTop),t.scrollHeight]))}catch(e){}},{passive:true});
 function show(id){{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!a.closest('#'+id))a.blur()}if(id!='ed'){wkClose(false);if($('#wbar').classList.contains('on'))wClose()}if(id!='lib')arm();$$('.scr').forEach(e=>e.classList.toggle('on',e.id==id));$('#nav').style.display=id=='lib'||id=='files'||id=='backup'?'flex':'none';$$('#nav button').forEach(b=>b.classList.toggle('a',b.dataset.s==id));if(id=='lib')renderLib();if(id=='files'||id=='backup')renderFiles();if(id=='ed')wkSync();if(id=='chap')trSync();if(DESK.matches&&P&&(id=='ed'||id=='nn'))renderCh()}
 const ago=t=>{const m=(Date.now()-t)/6e4;return m<1?'baru saja':m<60?Math.floor(m)+' menit lalu':m<1440?Math.floor(m/60)+' jam lalu':Math.floor(m/1440)+' hari lalu'};
 const grad=t=>{const h=185+Math.abs([...t].reduce((a,c)=>(a*31+c.charCodeAt(0))|0,7))%75;return`linear-gradient(135deg,hsl(${h} 52% 38%),hsl(${h+25} 55% 20%))`};
@@ -409,7 +412,7 @@ async function openP(p,ed){await flush();if(dirty)return toast('Tulisan belum te
 function setSt(ok,m){const s=$('#st');s.textContent=m||(ok?'● Tersimpan':'● Belum disimpan');s.className=ok?'ok':'no'}
 function hdr(){$('#h1').textContent=P.t;$('#h2').textContent=C.t+' ▾'}
 async function addCh(){await flush();const c={id:uid(),pid:P.id,o:chs.length?Math.max(...chs.map(x=>x.o))+1:0,t:'Bab '+pad(chs.length+1),w:0};chs.push(c);P.n=chs.length;P.u=Date.now();await Store.addChapter(c,P);return c}
-async function openC(c){let t;do{await flush();if(dirty)return toast('Tulisan belum tersimpan, coba lagi sebentar.');t=await Store.get('texts',c.id)}while(dirty);wClose();wkClose(false);WU=[];C=c;savedTx[c.id]=t?t.text:'';$('#ta').value=t?t.text:'';uOpen(c.id,$('#ta').value);$('#ct').value=c.t;P.last=c.id;put('projects',P);hdr();count();{const w=stats($('#ta').value)[0];if(C.w!==w){C.w=w;put('chapters',{...C})}}setSt(true);show('ed');$('#ta').scrollTop=0}
+async function openC(c){let t;do{await flush();if(dirty)return toast('Tulisan belum tersimpan, coba lagi sebentar.');t=await Store.get('texts',c.id)}while(dirty);wClose();wkClose(false);WU=[];C=c;savedTx[c.id]=t?t.text:'';$('#ta').value=t?t.text:'';uOpen(c.id,$('#ta').value);$('#ct').value=c.t;P.last=c.id;put('projects',P);hdr();count();{const w=stats($('#ta').value)[0];if(C.w!==w){C.w=w;put('chapters',{...C})}}setSt(true);show('ed');$('#ta').scrollTop=0;pulihPos();document.fonts.ready.then(pulihPos)}
 let sv=Promise.resolve(),fails=0;const savedTx={};
 const save=()=>sv=sv.then(doSave);
 async function doSave(){if(!dirty||!C)return;dirty=false;dirtySince=0;const cur=C,pj=P,x=$('#ta').value;cur.t=$('#ct').value.trim()||'Tanpa judul';cur.w=statsC(x)[0];pj.u=Date.now();const c={...cur},p={...pj};
@@ -649,16 +652,20 @@ $('#wrep').onclick=wRep;$('#wall').onclick=wAll;$('#wun').onclick=wUn;
 
 /* ===== Tombol Kembali Android: tutup panel / mundur satu layar, keluar dengan dua kali tekan ===== */
 
-let armed=false;
-const arm=()=>{if(!armed){armed=true;try{history.pushState({lw:1},'')}catch(e){}}};
+/* Penahan tombol Kembali hanya dipasang saat ada ketukan: Chrome melewati entri yang dibuat tanpa interaksi.
+   Disiapkan 5 lapis supaya beberapa kali Kembali berturut-turut tetap tertahan. */
+const arm=()=>{};
+const jaga=e=>{if(!e.isTrusted)return;const u=navigator.userActivation;if(u&&!u.isActive)return;let n=(history.state&&history.state.lw)||0;try{while(n<5)history.pushState({lw:++n},'')}catch(e){}};
+for(const ev of ['click','touchend','keydown'])addEventListener(ev,jaga,true);
+let lewati=false;
 const ovs=()=>[...document.querySelectorAll('.ov')].filter(o=>!o.id||o.classList.contains('on'));
 /* Tutup keyboard kalau fokus masih di kolom ketik di luar panel yang terbuka */
 const tutupKb=()=>{const a=document.activeElement;if(a&&/^(INPUT|TEXTAREA)$/.test(a.tagName)&&!ovs().some(o=>o.contains(a)))a.blur()};
 new MutationObserver(()=>{if(ovs().length){arm();tutupKb()}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
-addEventListener('popstate',async()=>{armed=false;const o=ovs().pop();
+addEventListener('popstate',async()=>{if(lewati){lewati=false;return}const o=ovs().pop();
 if(o){arm();if(o.id=='dw')return;const x={set:'#sx',fr:'#fx2',nt:'#nx'}[o.id];if(x)$(x).click();else{const b=[...o.querySelectorAll('button')].find(b=>b.textContent=='Batal');b?b.click():o.remove()}return}
 const cur=document.querySelector('.scr.on').id;
-if(cur=='lib'){toast('Tekan Kembali sekali lagi untuk keluar');return}
+if(cur=='lib'){const n=(history.state&&history.state.lw)||0;if(n){lewati=true;history.go(-n)}toast('Tekan Kembali sekali lagi untuk keluar');return}
 arm();
 if(cur=='ed'){if($('#ed').classList.contains('wko')){wkClose();return}if($('#wbar').classList.contains('on')){wClose();return}if($('#ed').classList.contains('focus')){$('#ed').classList.remove('focus');return}await flush();$('#cq').value='';chBack='lib';renderCh();show('chap')}
 else if(cur=='chap')show(chBack=='ed'&&C?'ed':'lib');else if(cur=='nn')show(nfrom);else show('lib')});
